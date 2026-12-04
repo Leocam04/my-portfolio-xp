@@ -185,16 +185,55 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 6. Formulario de contacto con diálogo clásico Win95
+  // 6. Formulario de contacto con Web3Forms y diálogo clásico Win95
   const contactForm = document.getElementById("contact-form");
   const contactDialog = document.getElementById("contact-dialog");
+  const contactDialogText = document.getElementById("contact-dialog-text");
+  const contactSubmitBtn = document.getElementById("contact-submit-btn");
   const closeDialogBtn = document.getElementById("close-dialog-btn");
 
   if (contactForm && contactDialog) {
-    contactForm.addEventListener("submit", (event) => {
+    contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      contactDialog.hidden = false;
-      contactForm.reset();
+
+      const originalText = contactSubmitBtn ? contactSubmitBtn.textContent : "";
+      if (contactSubmitBtn) {
+        contactSubmitBtn.disabled = true;
+        contactSubmitBtn.textContent = "Enviando...";
+      }
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" },
+        });
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          if (contactDialogText) {
+            contactDialogText.textContent =
+              "¡Mensaje enviado correctamente! Gracias por escribir, te responderé pronto.";
+          }
+          contactForm.reset();
+        } else {
+          if (contactDialogText) {
+            contactDialogText.textContent =
+              data.message || "No se pudo enviar el mensaje. Intenta de nuevo o usa Email directo.";
+          }
+        }
+      } catch {
+        if (contactDialogText) {
+          contactDialogText.textContent =
+            "Error de conexión al enviar. Verifica tu internet o usa Email directo.";
+        }
+      } finally {
+        contactDialog.hidden = false;
+        if (contactSubmitBtn) {
+          contactSubmitBtn.disabled = false;
+          contactSubmitBtn.textContent = originalText;
+        }
+      }
     });
   }
 

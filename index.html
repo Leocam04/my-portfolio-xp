@@ -412,32 +412,38 @@
         </div>
 
         <div class="win-body">
-          <form id="contact-form" class="contact-form">
+          <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="ca645fba-c149-4c36-b816-38bac0a8eba4" />
+            <input type="hidden" name="subject" value="Nuevo mensaje desde tu Portfolio XP" />
+            <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
             <div class="form-row">
               <label for="contact-name">De (Nombre):</label>
-              <input id="contact-name" type="text" class="win-input win-inset" placeholder="Tu nombre" required />
+              <input id="contact-name" name="name" type="text" class="win-input win-inset" placeholder="Tu nombre"
+                required />
             </div>
 
             <div class="form-row">
               <label for="contact-email">Correo:</label>
-              <input id="contact-email" type="email" class="win-input win-inset" placeholder="tu@email.com" required />
+              <input id="contact-email" name="email" type="email" class="win-input win-inset" placeholder="tu@email.com"
+                required />
             </div>
 
             <div class="form-row">
               <label for="contact-msg">Mensaje:</label>
-              <textarea id="contact-msg" rows="4" class="win-input win-inset"
+              <textarea id="contact-msg" name="message" rows="4" class="win-input win-inset"
                 placeholder="Cuéntame sobre tu proyecto..." required></textarea>
             </div>
 
             <div class="contact-footer">
               <div class="social-links">
                 <a href="mailto:contactocrazyxd@gmail.com" class="win-btn small-btn">Email directo</a>
-                <a href="https://github.com/Leocam04" target="_blank" rel="noreferrer"
+                <a href="https://github.com/Leocam04" target="_blank" rel="noopener noreferrer"
                   class="win-btn small-btn">GitHub</a>
-                <a href="https://linkedin.com/in/leonardo-camacho-743187115" target="_blank" rel="noreferrer"
+                <a href="https://linkedin.com/in/leonardo-camacho-743187115" target="_blank" rel="noopener noreferrer"
                   class="win-btn small-btn">LinkedIn</a>
               </div>
-              <button type="submit" class="win-btn primary-action">Enviar mensaje</button>
+              <button type="submit" id="contact-submit-btn" class="win-btn primary-action">Enviar mensaje</button>
             </div>
           </form>
 
@@ -446,7 +452,8 @@
               <div class="win-title"><span>ℹ️</span><span>Correo.exe</span></div>
             </div>
             <div class="dialog-body">
-              <p>¡Mensaje enviado correctamente! Gracias por escribir, te responderé pronto.</p>
+              <p id="contact-dialog-text">¡Mensaje enviado correctamente! Gracias por escribir, te responderé pronto.
+              </p>
               <button type="button" id="close-dialog-btn" class="win-btn">Aceptar</button>
             </div>
           </div>
